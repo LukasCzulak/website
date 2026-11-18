@@ -1,5 +1,6 @@
 {
   "hosting": {
+    "site": "lukasczulak-16926",
     "public": "dist",
     "ignore": [
       "firebase.json",
