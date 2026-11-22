@@ -28,5 +28,11 @@ export const devlogs = [
         date: "21.06.2026",
         title: "Step 4: The Parser",
         content: "The next logical step after the Lexer was the Parser and it's creation of an AST. At this point my program only supports addition, multiplication and parentheses, so writing the Parser for was was pretty straight-forward and I decided for a simple recursive Descent parser. It creates the AST, which then simply evaluates its nodes and uses the correct operations to connect them. When called on the root, this will then evaluate the whole tree, returning the final result. \nI am thinking about also writing some kind of AST-optimizer because that sounds like a fun challenge, but I am not sure yet how that could look like, so for now I will focus completing the main functionalities."
+    },
+    {
+        id: 5,
+        date: "22.11.2026",
+        title: "Step 5: Benchmarking",
+        content: "After quite a long break due to my bachelor thesis again, I now caught new motivation to continue on the BigInt. However, the new stop in my TODO list was a reliable benchmarking suite. For this, I decided on using 'googlebenchmark' to match my previous design of having 'googletest' for my regular tests. Now, I can easily measure the performance of my implementations and track my progress."
     }
 ];
