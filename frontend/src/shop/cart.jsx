@@ -82,13 +82,14 @@ export function Cart({ items, setCartOpen, onRemoveItem, onClearCart }) {
         radius="lg"
         withBorder
         style={{
-          height: "80vh",
-          width: "60vw",
+          height: "70vh",
+          width: "30vw",
           position: "fixed",
-          left: "50%",
-          top: "50%",
-          transform: "translate(-50%, -50%)",
-          zIndex: 1200,
+          right: "1.5rem",
+          top: "1.5rem",
+          zIndex: 1300,
+          display: "flex",
+          flexDirection: "column",
         }}
       >
         <Title order={2} pb="2rem">

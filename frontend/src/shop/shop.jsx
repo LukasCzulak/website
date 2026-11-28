@@ -8,7 +8,7 @@ export function Shopview({ onAddToCart }) {
       padding="lg"
       radius="lg"
       withBorder
-      style={{ height: "90vh", width: "60vw" }}
+      style={{ height: "85vh", width: "60vw" }}
     >
       <Flex direction="column" gap="lg">
         <Title order={2}> Entdecken Sie unsere Produktvielfalt </Title>

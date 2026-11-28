@@ -2,7 +2,7 @@ import { Shopview } from "./shop";
 import { Reviews } from "./reviews";
 import { Bot } from "./bot";
 import { Cart } from "./cart";
-import { Flex, Button } from "@mantine/core";
+import { Flex, Button, Text, Title } from "@mantine/core";
 import { IconMessageChatbot, IconShoppingCart } from "@tabler/icons-react";
 import { useEffect, useState } from "react";
 import { useHover } from "@mantine/hooks";
@@ -26,6 +26,8 @@ export function Shop() {
 
   return (
     <>
+    <Title className="minecraft-title">Dr. Stun & Sohn Redstone Technik</Title>
+    <Title order={3} className="minecraft-slogan">Warum selbst fummeln, wenn Stun es auch für Sie erledigen kann?</Title>
       <Flex
         className="shop-page"
         direction="row"
@@ -63,19 +65,48 @@ export function Shop() {
           <IconMessageChatbot size={44} stroke={2} />
         </Button>
       )}
-      <IconShoppingCart
+      <div
         ref={ref}
-        size={44}
-        stroke={2}
+        onClick={() => setCartOpen(true)}
         style={{
           position: "fixed",
           right: "1.5rem",
           top: "1.5rem",
           cursor: "pointer",
+          width: 44,
+          height: 44,
+          zIndex: 1300,
         }}
-        color={hovered ? "#A9A9A9" : "#000000"}
-        onClick={() => setCartOpen(true)}
-      />
+      >
+        <IconShoppingCart
+          size={44}
+          stroke={2}
+          color={hovered ? "#A9A9A9" : "#000000"}
+        />
+        {cartItems.length > 0 && (
+          <Text
+            component="span"
+            size="md"
+            fw={700}
+            c="white"
+            bg="red"
+            style={{
+              position: "absolute",
+              top: -8,
+              right: -8,
+              minWidth: 25,
+              height: 25,
+              padding: "0 5px",
+              borderRadius: 10,
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+            }}
+          >
+            {cartItems.length}
+          </Text>
+        )}
+      </div>
       {chat && <Bot setChat={setChat} />}
       {cartOpen && (
         <Cart

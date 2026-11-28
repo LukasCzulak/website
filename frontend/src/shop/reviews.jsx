@@ -8,7 +8,7 @@ export function Reviews() {
       padding="lg"
       radius="lg"
       withBorder
-      style={{ height: "90vh", width: "30vw" }}
+      style={{ height: "85vh", width: "30vw" }}
     >
       <Title pb="1rem" order={2}>
         Bewertungen anderer Kunden

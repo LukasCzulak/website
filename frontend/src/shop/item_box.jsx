@@ -1,4 +1,4 @@
-import { Card, Button, Title, Flex, Image } from "@mantine/core";
+import { Card, Button, Title, Flex, Image, Text } from "@mantine/core";
 import { useState } from "react";
 import fallbackImage from "./product_pictures/fallback.jpeg";
 
@@ -8,6 +8,8 @@ export function Item_Box({ title, picture, description, onAddToCart }) {
   const sizes = isStunSortingSystem
     ? ["Robust", "Micro", "Micro Premium"]
     : ["Lite", "Pro", "Ultra"];
+
+  const [random, setRandom] = useState(() => Math.floor(Math.random() * 4) + 1);
 
   return (
     <Card shadow="sm" padding="lg" radius="md" withBorder>
@@ -28,7 +30,7 @@ export function Item_Box({ title, picture, description, onAddToCart }) {
                 <Button
                   key={sizeOption}
                   variant={size === sizeOption ? "filled" : "light"}
-                  onClick={() => setSize(sizeOption)}
+                  onClick={() => {setSize(sizeOption), setRandom(Math.floor(Math.random() * 4) + 2)}}
                 >
                   {sizeOption}
                 </Button>
@@ -41,6 +43,7 @@ export function Item_Box({ title, picture, description, onAddToCart }) {
               In den Einkaufswagen
             </Button>
           </Flex>
+          <Text size="sm" c="red"> Aktuell in {random} Einkaufswägen</Text>
         </div>
       </Flex>
     </Card>

@@ -35,6 +35,23 @@ h1 {
   line-height: 1.1;
 }
 
+.minecraft-title,
+.minecraft-slogan {
+  font-family: "Press Start 2P", monospace;
+  transform: scaleY(1.2);
+  transform-origin: top left;
+}
+
+.minecraft-title {
+  font-size: clamp(0.85rem, 1.8vw, 1.4rem);
+  line-height: 1.6;
+}
+
+.minecraft-slogan {
+  font-size: clamp(0.55rem, 0.9vw, 0.75rem);
+  line-height: 1.8;
+}
+
 button {
   border-radius: 8px;
   border: 1px solid transparent;
