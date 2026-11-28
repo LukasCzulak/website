@@ -10,10 +10,57 @@ import {
   Input,
 } from "@mantine/core";
 import { IconTrash } from "@tabler/icons-react";
+import emailjs from "@emailjs/browser";
+import { useState } from "react";
 
 export function Cart({ items, setCartOpen, onRemoveItem, onClearCart }) {
-  const order = () => {
+  const [ingameName, setIngameName] = useState("");
+  const [coordinates, setCoordinates] = useState("");
+  const [statusMessage, setStatusMessage] = useState("");
+  const [isSending, setIsSending] = useState(false);
+
+  const order = async () => {
+    const serviceId = import.meta.env.VITE_EMAILJS_SERVICE_ID;
+    const templateId = import.meta.env.VITE_EMAILJS_TEMPLATE_ID;
+    const publicKey = import.meta.env.VITE_EMAILJS_PUBLIC_KEY;
+
+    if (!serviceId || !templateId || !publicKey) {
+    setStatusMessage("EmailJS ist noch nicht vollständig konfiguriert.");
+    return;
+    }
+
+    if (!ingameName.trim() || !coordinates.trim()) {
+    setStatusMessage("Bitte Ingame-Namen und Koordinaten ausfüllen.");
+    return;
+    }
+
+    setIsSending(true);
+    setStatusMessage("");
+
+    try {
+    await emailjs.send(
+      serviceId,
+      templateId,
+      {
+        ingame_name: ingameName.trim(),
+        coordinates: coordinates.trim(),
+        cart_items: items
+          .map((item) => `${item.title} – ${item.size}`)
+          .join("\n"),
+      },
+      { publicKey },
+    );
+
     onClearCart();
+    setStatusMessage("Bestellung wurde verschickt.");
+    } catch (error) {
+    console.error("EmailJS konnte die Bestellung nicht senden:", error);
+    setStatusMessage(
+      "Die Bestellung konnte nicht versendet werden. Bitte später erneut versuchen.",
+    );
+    } finally {
+    setIsSending(false);
+    }
   };
 
   return (
@@ -79,19 +126,33 @@ export function Cart({ items, setCartOpen, onRemoveItem, onClearCart }) {
           onClick={() => setCartOpen(false)}
         />
         <Input.Wrapper mt="2rem" label="Ingame Name">
-          <Input w="20rem" placeholder="Ingame Name" />
+          <Input
+            w="20rem"
+            placeholder="Ingame Name"
+            value={ingameName}
+            onChange={(event) => setIngameName(event.currentTarget.value)}
+            required
+          />
         </Input.Wrapper>
         <Input.Wrapper mt="1rem" label="Overworld Koordinaten">
-          <Input w="20rem" placeholder="Overworld Koordinaten" />
+          <Input
+            w="20rem"
+            placeholder="Overworld Koordinaten"
+            value={coordinates}
+            onChange={(event) => setCoordinates(event.currentTarget.value)}
+            required
+          />
         </Input.Wrapper>
         <Button
           w="200px"
           mt="1rem"
           onClick={order}
-          disabled={items.length === 0}
+          disabled={items.length === 0 || isSending}
+          loading={isSending}
         >
           Bestellung abschließen
         </Button>
+        {statusMessage && <Text mt="sm">{statusMessage}</Text>}
       </Card>
     </>
   );
