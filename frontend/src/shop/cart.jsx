@@ -147,7 +147,7 @@ export function Cart({ items, setCartOpen, onRemoveItem, onClearCart }) {
           w="200px"
           mt="1rem"
           onClick={order}
-          disabled={items.length === 0 || isSending}
+          disabled={items.length === 0 || isSending || !coordinates || !ingameName}
           loading={isSending}
         >
           Bestellung abschließen
