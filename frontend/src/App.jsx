@@ -7,6 +7,7 @@ import { DevLog } from "./pages/DevLog";
 import { Game } from "./pages/Game";
 import { BigInt } from "./pages/BigInt";
 import { Wichteln } from "./wichteln/mainwichteln";
+import { Shop } from "./shop/mainshop";
 
 function App() {
 
@@ -17,6 +18,7 @@ function App() {
       <Route path="/game" element={<Game />} />
       <Route path="/bigint" element={<BigInt />} />
       <Route path="/wichteln" element={<Wichteln />} />
+      <Route path="/redstun" element={<Shop />} />
       <Route path="/" element={<Navigate to="/home" />} />
     </Routes>
   );

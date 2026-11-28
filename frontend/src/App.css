@@ -5,6 +5,17 @@
   text-align: center;
 }
 
+body:has(.shop-page) {
+  display: block;
+}
+
+#root:has(.shop-page) {
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  text-align: left;
+}
+
 .logo {
   height: 6em;
   padding: 1.5em;
