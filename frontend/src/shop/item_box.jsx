@@ -1,5 +1,5 @@
 import { Card, Button, Title, Flex, Image, Text } from "@mantine/core";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import fallbackImage from "./product_pictures/fallback.jpeg";
 
 export function Item_Box({ title, picture, description, onAddToCart }) {
@@ -11,12 +11,21 @@ export function Item_Box({ title, picture, description, onAddToCart }) {
 
   const [random, setRandom] = useState(() => Math.floor(Math.random() * 4) + 1);
 
+  const [mobile, setMobile] = useState(window.innerWidth < 1000);
+  
+    useEffect(() => {
+      const updateMobile = () => setMobile(window.innerWidth < 1000);
+  
+      window.addEventListener("resize", updateMobile);
+      return () => window.removeEventListener("resize", updateMobile);
+    }, []);
+
   return (
     <Card shadow="sm" padding="lg" radius="md" withBorder>
-      <Flex direction="row" gap="md">
+      <Flex direction={mobile ? "column" : "row"} gap="md">
         <Image
           radius="md"
-          w="20rem"
+          w={mobile? "72vw" : "20rem"}
           h="auto"
           src={picture}
           fallbackSrc={fallbackImage}
@@ -24,8 +33,8 @@ export function Item_Box({ title, picture, description, onAddToCart }) {
         <div style={{ flex: 1, minWidth: 0 }}>
           <Title order={3}> {title} </Title>
           {description}
-          <Flex direction="row" pt="1rem" align="center" justify="space-between" gap="md">
-            <Flex direction="row" gap="md">
+          <Flex direction="row" pt="1rem" align="center" justify="space-between" gap="md" wrap="wrap">
+            <Flex direction="row" gap="md" wrap="wrap">
               {sizes.map((sizeOption) => (
                 <Button
                   key={sizeOption}

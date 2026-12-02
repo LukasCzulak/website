@@ -25,6 +25,15 @@ export function Bot({ setChat }) {
 
   const delay = (ms) => new Promise((res) => setTimeout(res, ms));
 
+  const [mobile, setMobile] = useState(window.innerWidth < 1000);
+
+  useEffect(() => {
+    const updateMobile = () => setMobile(window.innerWidth < 1000);
+
+    window.addEventListener("resize", updateMobile);
+    return () => window.removeEventListener("resize", updateMobile);
+  }, []);
+
   const updateFadeEdges = useCallback(() => {
     const viewport = scrollViewport.current;
     if (!viewport) return;
@@ -99,7 +108,7 @@ export function Bot({ setChat }) {
         withBorder
         style={{
           height: "70vh",
-          width: "30vw",
+          width: mobile ? "80vw" : "30vw",
           position: "fixed",
           right: "1.5rem",
           bottom: "1.5rem",
@@ -128,7 +137,16 @@ export function Bot({ setChat }) {
             variant="light"
             c="#000000"
             bg="#ECECEC"
-            w="20rem"
+            w={mobile ? "12rem" : "20rem"}
+            h="auto"
+            py="xs"
+            styles={{
+              label: {
+                whiteSpace: "normal",
+                textAlign: "center",
+                lineHeight: 1.3,
+              },
+            }}
             disabled={loading}
             onClick={() => submitMessage("Mein Kolben klemmt")}
           >
@@ -139,7 +157,16 @@ export function Bot({ setChat }) {
             variant="light"
             c="#000000"
             bg="#ECECEC"
-            w="20rem"
+            w={mobile ? "12rem" : "20rem"}
+            h="auto"
+            py="xs"
+            styles={{
+              label: {
+                whiteSpace: "normal",
+                textAlign: "center",
+                lineHeight: 1.3,
+              },
+            }}
             disabled={loading}
             onClick={() => submitMessage("Meine Truhen platzen")}
           >
@@ -150,7 +177,16 @@ export function Bot({ setChat }) {
             variant="light"
             c="#000000"
             bg="#ECECEC"
-            w="20rem"
+            w={mobile ? "12rem" : "20rem"}
+            h="auto"
+            py="xs"
+            styles={{
+              label: {
+                whiteSpace: "normal",
+                textAlign: "center",
+                lineHeight: 1.3,
+              },
+            }}
             disabled={loading}
             onClick={() => submitMessage("Verbrannter Geruch im Chunk")}
           >
@@ -199,7 +235,11 @@ export function Bot({ setChat }) {
           style={{ marginTop: "auto", width: "100%" }}
         >
           <Input
-            placeholder="Frage deinen persönlichen Assistenten"
+            placeholder={
+              mobile
+                ? "Frage deinen KI Assistenten"
+                : "Frage deinen persönlichen Assistenten"
+            }
             size="lg"
             value={input}
             onChange={(event) => setInput(event.currentTarget.value)}

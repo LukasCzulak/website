@@ -2,9 +2,9 @@ import { Shopview } from "./shop";
 import { Reviews } from "./reviews";
 import { Bot } from "./bot";
 import { Cart } from "./cart";
-import { Flex, Button, Text, Title } from "@mantine/core";
+import { Flex, Button, Text, Title, ScrollArea } from "@mantine/core";
 import { IconMessageChatbot, IconShoppingCart } from "@tabler/icons-react";
-import { useEffect, useState } from "react";
+import { useEffect, useState, useCallback, useRef } from "react";
 import { useHover } from "@mantine/hooks";
 
 export function Shop() {
@@ -16,6 +16,12 @@ export function Shop() {
   });
   const { hovered, ref } = useHover();
 
+  const [showTopFade, setShowTopFade] = useState(false);
+  const [showBottomFade, setShowBottomFade] = useState(false);
+  const scrollViewport = useRef(null);
+
+  const [mobile, setMobile] = useState(window.innerWidth < 1000);
+
   useEffect(() => {
     if (cartItems.length === 0) {
       localStorage.removeItem("cart");
@@ -24,13 +30,50 @@ export function Shop() {
     }
   }, [cartItems]);
 
+  useEffect(() => {
+    const updateMobile = () => setMobile(window.innerWidth < 1000);
+
+    window.addEventListener("resize", updateMobile);
+    return () => window.removeEventListener("resize", updateMobile);
+  }, []);
+
+  const updateFadeEdges = useCallback(() => {
+    const viewport = scrollViewport.current;
+    if (!viewport) return;
+
+    setShowTopFade(viewport.scrollTop > 1);
+    setShowBottomFade(
+      viewport.scrollTop + viewport.clientHeight < viewport.scrollHeight - 1,
+    );
+  }, []);
+
+  useEffect(() => {
+    updateFadeEdges();
+  }, [updateFadeEdges]);
+
+  const fadeMask = [
+    showTopFade ? "transparent 0, black 1.5rem" : "black 0",
+    showBottomFade
+      ? "black calc(100% - 1.5rem), transparent 100%"
+      : "black 100%",
+  ].join(", ");
+
   return (
     <>
-    <Title className="minecraft-title">Dr. Stun & Sohn Redstone Technik</Title>
-    <Title order={3} className="minecraft-slogan">Warum selbst fummeln, wenn Stun es auch für Sie erledigen kann?</Title>
+      <Title
+        className="minecraft-title"
+        mb={mobile ? "1rem" : 0}
+        mt={mobile ? "1rem" : 0}
+        w="95vw"
+      >
+        Dr. Stun & Sohn Redstone Technik
+      </Title>
+      <Title order={3} className="minecraft-slogan" w="95vw">
+        Warum selbst fummeln, wenn Stun es auch für Sie erledigen kann?
+      </Title>
       <Flex
         className="shop-page"
-        direction="row"
+        direction={mobile ? "column" : "row"}
         gap="md"
         pt="2rem"
         style={{ width: "100%", boxSizing: "border-box" }}
@@ -38,12 +81,25 @@ export function Shop() {
         align="flex-start"
         ml={0}
       >
-        <Shopview
-          onAddToCart={(item) =>
-            setCartItems((currentItems) => [...currentItems, item])
-          }
-        />
-        <Reviews />
+        <ScrollArea
+          mb="0.7rem"
+          h="95vh"
+          onScrollPositionChange={updateFadeEdges}
+          viewportRef={scrollViewport}
+          viewportProps={{
+            style: {
+              maskImage: `linear-gradient(to bottom, ${fadeMask})`,
+              WebkitMaskImage: `linear-gradient(to bottom, ${fadeMask})`,
+            },
+          }}
+        >
+          <Shopview
+            onAddToCart={(item) =>
+              setCartItems((currentItems) => [...currentItems, item])
+            }
+          />
+          <Reviews />
+        </ScrollArea>
       </Flex>
       {!chat && (
         <Button
@@ -53,8 +109,8 @@ export function Shop() {
             position: "fixed",
             right: "3rem",
             bottom: "3rem",
-            height: "64px",
-            width: "64px",
+            height: mobile ? "50px" : "64px",
+            width: mobile ? "50px" : "64px",
             padding: 0,
             boxShadow: "0 8px 24px rgba(0, 0, 0, 0.55)",
             overflow: "visible",
@@ -62,7 +118,7 @@ export function Shop() {
           }}
           onClick={() => setChat(true)}
         >
-          <IconMessageChatbot size={44} stroke={2} />
+          <IconMessageChatbot size={mobile ? 38 : 44} stroke={2} />
         </Button>
       )}
       <div
@@ -71,15 +127,15 @@ export function Shop() {
         style={{
           position: "fixed",
           right: "1.5rem",
-          top: "1.5rem",
+          top: mobile ? "2rem" : "1.5rem",
           cursor: "pointer",
-          width: 44,
-          height: 44,
+          width: mobile ? 38 : 44,
+          height: mobile ? 38 : 44,
           zIndex: 1300,
         }}
       >
         <IconShoppingCart
-          size={44}
+          size={mobile ? 38 : 44}
           stroke={2}
           color={hovered ? "#A9A9A9" : "#000000"}
         />

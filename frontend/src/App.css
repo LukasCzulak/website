@@ -14,6 +14,9 @@ body:has(.shop-page) {
   margin: 0;
   padding: 0;
   text-align: left;
+  display: flow-root;
+  min-height: 100vh;
+  background-color: #fff;
 }
 
 .logo {

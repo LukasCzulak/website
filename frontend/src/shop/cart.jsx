@@ -11,13 +11,22 @@ import {
 } from "@mantine/core";
 import { IconTrash } from "@tabler/icons-react";
 import emailjs from "@emailjs/browser";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 
 export function Cart({ items, setCartOpen, onRemoveItem, onClearCart }) {
   const [ingameName, setIngameName] = useState("");
   const [coordinates, setCoordinates] = useState("");
   const [statusMessage, setStatusMessage] = useState("");
   const [isSending, setIsSending] = useState(false);
+
+  const [mobile, setMobile] = useState(window.innerWidth < 1000);
+    
+      useEffect(() => {
+        const updateMobile = () => setMobile(window.innerWidth < 1000);
+    
+        window.addEventListener("resize", updateMobile);
+        return () => window.removeEventListener("resize", updateMobile);
+      }, []);
 
   const order = async () => {
     const serviceId = import.meta.env.VITE_EMAILJS_SERVICE_ID;
@@ -83,7 +92,7 @@ export function Cart({ items, setCartOpen, onRemoveItem, onClearCart }) {
         withBorder
         style={{
           height: "70vh",
-          width: "30vw",
+          width: mobile ? "80vw" : "30vw",
           position: "fixed",
           right: "1.5rem",
           top: "1.5rem",
