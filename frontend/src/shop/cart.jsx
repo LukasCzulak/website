@@ -92,7 +92,7 @@ export function Cart({ items, setCartOpen, onRemoveItem, onClearCart }) {
         withBorder
         style={{
           height: "70vh",
-          width: mobile ? "80vw" : "30vw",
+          width: mobile ? "85vw" : "30vw",
           position: "fixed",
           right: "1.5rem",
           top: "1.5rem",
@@ -137,7 +137,7 @@ export function Cart({ items, setCartOpen, onRemoveItem, onClearCart }) {
         />
         <Input.Wrapper mt="2rem" label="Ingame Name">
           <Input
-            w="20rem"
+            w={mobile ? "12rem" : "20rem"}
             placeholder="Ingame Name"
             value={ingameName}
             onChange={(event) => setIngameName(event.currentTarget.value)}
@@ -146,7 +146,7 @@ export function Cart({ items, setCartOpen, onRemoveItem, onClearCart }) {
         </Input.Wrapper>
         <Input.Wrapper mt="1rem" label="Overworld Koordinaten">
           <Input
-            w="20rem"
+            w={mobile ? "12rem" : "20rem"}
             placeholder="Overworld Koordinaten"
             value={coordinates}
             onChange={(event) => setCoordinates(event.currentTarget.value)}

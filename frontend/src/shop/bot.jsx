@@ -107,8 +107,8 @@ export function Bot({ setChat }) {
         radius="lg"
         withBorder
         style={{
-          height: "70vh",
-          width: mobile ? "80vw" : "30vw",
+          height: mobile ? "95vh" : "70vh",
+          width: mobile ? "85vw" : "30vw",
           position: "fixed",
           right: "1.5rem",
           bottom: "1.5rem",
