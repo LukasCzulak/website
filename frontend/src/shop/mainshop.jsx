@@ -49,7 +49,7 @@ export function Shop() {
 
   useEffect(() => {
     updateFadeEdges();
-  }, [updateFadeEdges]);
+  }, [mobile, updateFadeEdges]);
 
   const fadeMask = [
     showTopFade ? "transparent 0, black 1.5rem" : "black 0",
@@ -81,25 +81,36 @@ export function Shop() {
         align="flex-start"
         ml={0}
       >
-        <ScrollArea
-          mb="0.7rem"
-          h="95vh"
-          onScrollPositionChange={updateFadeEdges}
-          viewportRef={scrollViewport}
-          viewportProps={{
-            style: {
-              maskImage: `linear-gradient(to bottom, ${fadeMask})`,
-              WebkitMaskImage: `linear-gradient(to bottom, ${fadeMask})`,
-            },
-          }}
-        >
-          <Shopview
-            onAddToCart={(item) =>
-              setCartItems((currentItems) => [...currentItems, item])
-            }
-          />
-          <Reviews />
-        </ScrollArea>
+        {mobile ? (
+          <ScrollArea
+            mb="0.7rem"
+            h="95vh"
+            onScrollPositionChange={updateFadeEdges}
+            viewportRef={scrollViewport}
+            viewportProps={{
+              style: {
+                maskImage: `linear-gradient(to bottom, ${fadeMask})`,
+                WebkitMaskImage: `linear-gradient(to bottom, ${fadeMask})`,
+              },
+            }}
+          >
+            <Shopview
+              onAddToCart={(item) =>
+                setCartItems((currentItems) => [...currentItems, item])
+              }
+            />
+            <Reviews />
+          </ScrollArea>
+        ) : (
+          <>
+            <Shopview
+              onAddToCart={(item) =>
+                setCartItems((currentItems) => [...currentItems, item])
+              }
+            />
+            <Reviews />
+          </>
+        )}
       </Flex>
       {!chat && (
         <Button
