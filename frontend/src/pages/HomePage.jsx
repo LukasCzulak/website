@@ -6,7 +6,7 @@ export function HomePage() {
       <h1>Lukas Czulak</h1>
       <p>
         Hier entsteht eine ganz tolle Website. <br />
-        Für mehr infos: info@lukasczulak.de
+        Für mehr infos: website@lukasczulak.de
       </p>
       <div
         style={{
