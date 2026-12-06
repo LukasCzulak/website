@@ -34,5 +34,17 @@ export const devlogs = [
         date: "22.11.2026",
         title: "Step 5: Benchmarking",
         content: "After quite a long break due to my bachelor thesis again, I now caught new motivation to continue on the BigInt. However, the new stop in my TODO list was a reliable benchmarking suite. For this, I decided on using 'googlebenchmark' to match my previous design of having 'googletest' for my regular tests. Now, I can easily measure the performance of my implementations and track my progress."
-    }
+    },
+    {
+        id: 6,
+        date: "05.12.2026",
+        title: "Step 6: Comparisons",
+        content: "For my next larger step, I want to implement subtraction. However, since currently, my BigInt are only representing non-negative integers, I need to check whether the subtraction even works or would flow under zero. Therefore, as a preparation, I first implemented the usual comparison operator: '==', '!=', '<', '>', '<=', '>='. Fortunately, for '==' (and therefore also '!=') I can for now simply use the default comparison which will check my digit vector. The other comparators required some actual logic, but can be implemented in a straight forward way by using the \"spaceship\" operator '<=>', which first compares the sizes of the digit vectors and then loops through them."
+    },
+    {
+        id: 7,
+        date: "06.12.2026",
+        title: "Step 7: Subtraction",
+        content: "Now that the standard comparators work, I implemented subtraction, which again was fairly simple to code as it can be seen as the inverse of addition. Therefore, I used the exact same logic as addition, but inverted all operations. The only interesting aspects were dealing with the 'carry' for a digit pair, i.e. the borrow; and the testing which currently has quite the number of edgecases around zero."
+    },
 ];
