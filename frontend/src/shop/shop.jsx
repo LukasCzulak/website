@@ -59,6 +59,32 @@ export function Shopview({ onAddToCart }) {
       >
         <Flex direction="column" gap="lg">
           <Item_Box
+            title="Super Smell"
+            picture={{
+              S: "/Super Smell S.png",
+              XXL: "/Super Smell XXL.png",
+            }}
+            onAddToCart={onAddToCart}
+            description={
+              <>
+                <Text>
+                  Öfen auf Knopfdruck - sogar mit endlosem Kraftstoff!
+                </Text>
+                <List withPadding spacing="xs">
+                  <List.Item>
+                    Super Smell Small (SSM-S): 1 Ofen, vollautomatische Kraftstoff Zufuhr.
+                    Kompakt, passt in jeden Keller, ideal für Gelegenheits-Spieler.
+                  </List.Item>
+                  <List.Item>
+                    Super Smell XXL (SSM-XXL): 48 Öfen + vollautomatische
+                    Kraftstoff-Versorgung. Items werden schneller geschmolzen als man abbauen kann!
+                    Verkaufsargument: „Einmal bauen, nie wieder warten.“
+                  </List.Item>
+                </List>
+              </>
+            }
+          />
+          <Item_Box
             title="Stun Sorting System"
             picture="./product_pictures/SSS"
             onAddToCart={onAddToCart}
@@ -84,37 +110,6 @@ export function Shopview({ onAddToCart }) {
                     Item. Vorteile und Nachteile von SS: Kostet nur ein einziges
                     Item, aber ein Stack davon gibt noch größeres Signal aus und
                     macht noch mehr kaputt.
-                  </List.Item>
-                </List>
-              </>
-            }
-          />
-          <Item_Box
-            title="Super Smell"
-            picture="./product_pictures/SSM"
-            onAddToCart={onAddToCart}
-            description={
-              <>
-                <Text>
-                  8-16 Öfen auf Knopfdruck – auf Wunsch mit endloser Lava-Power!
-                </Text>
-                <List withPadding spacing="xs">
-                  <List.Item>
-                    Super Smell Lite (SSM-L): 8 Öfen, klassischer
-                    Brennstoff-Slot (Kohle, Kelp, Blaze Rods). Kompakt, passt in
-                    jeden Keller, ideal für Gelegenheits-Spieler.
-                  </List.Item>
-                  <List.Item>
-                    Super Smell Pro (SSM-P): 16 Öfen mit
-                    High-Speed-Minecart-Verteilung und integriertem
-                    XP-Bank-Hebel (einmal ziehen = gratis Level-30-Enchants
-                    abholen).
-                  </List.Item>
-                  <List.Item>
-                    Super Smell Ultra (SSM-U): 16 Öfen + vollautomatische
-                    Dripstone-Lava-Versorgung und geschlossenem Eimer-Recycling.
-                    Verkaufsargument: „Einmal bauen, nie wieder Brennstoff
-                    anfassen.“
                   </List.Item>
                 </List>
               </>

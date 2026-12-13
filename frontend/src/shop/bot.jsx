@@ -107,8 +107,9 @@ export function Bot({ setChat }) {
         radius="lg"
         withBorder
         style={{
-          height: mobile ? "95vh" : "70vh",
+          height: mobile ? "95vh" : "75vh",
           width: mobile ? "85vw" : "30vw",
+          minWidth: mobile ? undefined : "380px",
           position: "fixed",
           right: "1.5rem",
           bottom: "1.5rem",
@@ -117,7 +118,7 @@ export function Bot({ setChat }) {
           flexDirection: "column",
         }}
       >
-        <Title order={2} ta="center" mb="1rem">
+        <Title order={3} ta="center" mb="sm" px="lg" style={{ flexShrink: 0 }}>
           Willkommen bei Ihrem persönlichen KI-Assistenten
         </Title>
         <CloseButton
@@ -128,74 +129,10 @@ export function Bot({ setChat }) {
           }}
           onClick={() => setChat(false)}
         />
-        <Flex direction="column" gap="sm" align="center" mb="1rem">
-          <Title order={4}>
-            {" "}
-            Kommt Ihnen eines der folgenden Probleme bekannt vor?
-          </Title>
-          <Button
-            variant="light"
-            c="#000000"
-            bg="#ECECEC"
-            w={mobile ? "12rem" : "20rem"}
-            h="auto"
-            py="xs"
-            styles={{
-              label: {
-                whiteSpace: "normal",
-                textAlign: "center",
-                lineHeight: 1.3,
-              },
-            }}
-            disabled={loading}
-            onClick={() => submitMessage("Mein Kolben klemmt")}
-          >
-            {" "}
-            Mein Kolben klemmt{" "}
-          </Button>
-          <Button
-            variant="light"
-            c="#000000"
-            bg="#ECECEC"
-            w={mobile ? "12rem" : "20rem"}
-            h="auto"
-            py="xs"
-            styles={{
-              label: {
-                whiteSpace: "normal",
-                textAlign: "center",
-                lineHeight: 1.3,
-              },
-            }}
-            disabled={loading}
-            onClick={() => submitMessage("Meine Truhen platzen")}
-          >
-            {" "}
-            Meine Truhen platzen{" "}
-          </Button>
-          <Button
-            variant="light"
-            c="#000000"
-            bg="#ECECEC"
-            w={mobile ? "12rem" : "20rem"}
-            h="auto"
-            py="xs"
-            styles={{
-              label: {
-                whiteSpace: "normal",
-                textAlign: "center",
-                lineHeight: 1.3,
-              },
-            }}
-            disabled={loading}
-            onClick={() => submitMessage("Verbrannter Geruch im Chunk")}
-          >
-            {" "}
-            Verbrannter Geruch im Chunk{" "}
-          </Button>
-        </Flex>
+
         <ScrollArea
           mb="0.7rem"
+          style={{ flex: 1, minHeight: 0 }}
           viewportRef={scrollViewport}
           onScrollPositionChange={updateFadeEdges}
           viewportProps={{
@@ -205,6 +142,39 @@ export function Bot({ setChat }) {
             },
           }}
         >
+          <Flex direction="column" gap="sm" align="center" mb="md">
+            <Title order={5} ta="center">
+              Kommt Ihnen eines der folgenden Probleme bekannt vor?
+            </Title>
+            {[
+              "Mein Kolben klemmt",
+              "Meine Truhen platzen",
+              "Verbrannter Geruch im Chunk",
+            ].map((prompt) => (
+              <Button
+                key={prompt}
+                variant="light"
+                c="#000000"
+                bg="#ECECEC"
+                w="100%"
+                maw="20rem"
+                h="auto"
+                py="xs"
+                styles={{
+                  label: {
+                    whiteSpace: "normal",
+                    textAlign: "center",
+                    lineHeight: 1.3,
+                  },
+                }}
+                disabled={loading}
+                onClick={() => submitMessage(prompt)}
+              >
+                {prompt}
+              </Button>
+            ))}
+          </Flex>
+
           <Flex direction="column" gap="xs">
             {messages.map((message, index) => (
               <Flex
@@ -230,17 +200,18 @@ export function Bot({ setChat }) {
             )}
           </Flex>
         </ScrollArea>
+
         <form
           onSubmit={submitMessage}
-          style={{ marginTop: "auto", width: "100%" }}
+          style={{ flexShrink: 0, width: "100%" }}
         >
           <Input
             placeholder={
               mobile
-                ? "Frage deinen KI Assistenten"
+                ? "Frage deinen KI-Assistenten"
                 : "Frage deinen persönlichen Assistenten"
             }
-            size="lg"
+            size="md"
             value={input}
             onChange={(event) => setInput(event.currentTarget.value)}
             disabled={loading}

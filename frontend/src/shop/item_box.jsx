@@ -5,14 +5,17 @@ import comingSoonImage from "./product_pictures/coming_soon.png";
 
 export function Item_Box({ title, picture, description, onAddToCart }) {
   const isStunSortingSystem = title === "Stun Sorting System";
-  const [size, setSize] = useState(isStunSortingSystem ? "Robust" : "Lite");
+  const [size, setSize] = useState(isStunSortingSystem ? "Robust" : "S");
   const sizes = isStunSortingSystem
     ? ["Robust", "Micro", "Micro Premium"]
-    : ["Lite", "Pro", "Ultra"];
+    : ["S", "XXL"];
+
+  const currentPicture =
+    typeof picture === "object" && picture !== null ? picture[size] : picture;
 
   const [random, setRandom] = useState(() => Math.floor(Math.random() * 4) + 1);
 
-  const coming_soon = ["Robust", "Micro", "Micro Premium", "Pro"];
+  const coming_soon = ["Robust", "Micro", "Micro Premium"];
   const isComingSoon = coming_soon.includes(size);
 
   const [mobile, setMobile] = useState(window.innerWidth < 1000);
@@ -41,7 +44,7 @@ export function Item_Box({ title, picture, description, onAddToCart }) {
             w="100%"
             h="100%"
             fit="cover"
-            src={picture}
+            src={currentPicture}
             fallbackSrc={fallbackImage}
             style={{ filter: isComingSoon ? 'blur(5px)' : "" }}
           />
