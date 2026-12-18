@@ -47,4 +47,10 @@ export const devlogs = [
         title: "Step 7: Subtraction",
         content: "Now that the standard comparators work, I implemented subtraction, which again was fairly simple to code as it can be seen as the inverse of addition. Therefore, I used the exact same logic as addition, but inverted all operations. The only interesting aspects were dealing with the 'carry' for a digit pair, i.e. the borrow; and the testing which currently has quite the number of edgecases around zero."
     },
+    {
+        id: 8,
+        date: "18.12.2026",
+        title: "Step 8: DivMod",
+        content: "The next milestone on the way was Division and Modulo operations. They only make sense to be combined to a merged DivMod function that returns both, since the algorithm is exactly the same. DivMod works by iterating through the digits, always keeping track and updating the current remainder and using it to find what digit needs to be inserted in the result. Currently the whole algorithm is far from optimized, but for now I want to focus on easy-to-understand and easy-to-write functions."
+    },
 ];
